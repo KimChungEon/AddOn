@@ -1,0 +1,11 @@
+node_modules
+.next
+dist
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.logs
+
+# 로컬 VM 브라우저 테스트 스크립트 (VM 전용 경로 포함, 저장소 제외)
+/tools/
