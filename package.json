@@ -1,0 +1,19 @@
+{
+  "name": "addon",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @addon/web",
+    "build": "npm run build -w @addon/web",
+    "start": "npm run start -w @addon/web",
+    "test": "npm test --workspaces --if-present",
+    "type-check": "npm run type-check --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}
