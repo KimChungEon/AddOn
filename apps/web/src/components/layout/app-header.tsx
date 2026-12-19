@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Carrot } from "lucide-react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { CartButton } from "./cart-button";
 import { DesktopNav, DesktopNavView } from "./desktop-nav";
@@ -17,14 +16,7 @@ export function AppHeader() {
           <DesktopNav />
         </Suspense>
 
-        <div className="flex items-center gap-1">
-          <Link
-            href="/ingredients"
-            className="flex h-11 items-center gap-1.5 rounded-full px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            <Carrot className="size-[18px]" strokeWidth={1.8} />
-            <span className="text-[13px]">식자재</span>
-          </Link>
+        <div className="-mr-2 flex items-center">
           <CartButton />
         </div>
       </div>

@@ -1,31 +1,35 @@
 import Link from "next/link";
-import { Carrot, CirclePlus, LayoutGrid, Package } from "lucide-react";
+import { Carrot, CirclePlus, Package, Search, type LucideIcon } from "lucide-react";
 
-const ACTIONS = [
-  { href: "/menus", label: "메뉴 탐색", desc: "완성 메뉴 둘러보기", icon: LayoutGrid, tone: "bg-forest-soft text-forest" },
-  { href: "/addon-plus", label: "ADDON PLUS", desc: "팩 + 재료로 구성", icon: CirclePlus, tone: "bg-olive-soft text-olive" },
-  { href: "/easy-pack", label: "EASY PACK", desc: "원팩 간편 조리", icon: Package, tone: "bg-brown-soft text-brown" },
-  { href: "/ingredients", label: "식자재 구매", desc: "채소 · 양념 등", icon: Carrot, tone: "bg-muted text-foreground/80" },
+const ACTIONS: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: "/menus", label: "메뉴 탐색", icon: Search },
+  { href: "/addon-plus", label: "메뉴 만들기", icon: CirclePlus },
+  { href: "/easy-pack", label: "EASY PACK", icon: Package },
+  { href: "/ingredients", label: "식자재 구매", icon: Carrot },
 ];
 
+/** 빠른 실행 — 연회색 둥근 사각형 안의 선 아이콘 + 라벨 */
 export function QuickActions() {
   return (
-    <nav aria-label="바로가기" className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-4">
-      {ACTIONS.map(({ href, label, desc, icon: Icon, tone }) => (
-        <Link
-          key={href}
-          href={href}
-          className="flex min-h-[68px] items-center gap-3 rounded-2xl bg-card px-3.5 py-3 shadow-soft ring-1 ring-border/60 transition-shadow hover:shadow-lift"
-        >
-          <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tone}`}>
-            <Icon className="size-5" strokeWidth={1.8} aria-hidden />
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate text-[14px] font-semibold text-foreground">{label}</span>
-            <span className="block truncate text-[12px] text-muted-foreground">{desc}</span>
-          </span>
-        </Link>
-      ))}
-    </nav>
+    <section aria-labelledby="quick">
+      <h2 id="quick" className="mb-3 text-[17px] font-bold tracking-[-0.01em] text-app-ink">
+        빠른 실행
+      </h2>
+      <ul className="grid grid-cols-4 gap-2.5">
+        {ACTIONS.map(({ href, label, icon: Icon }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className="flex flex-col items-center gap-2.5 rounded-app-tile border border-app-line bg-app-card px-1 pb-3.5 pt-3.5 transition-colors hover:border-app-sub/40"
+            >
+              <span className="flex size-11 items-center justify-center rounded-app-inner bg-app-tile">
+                <Icon aria-hidden className="size-[22px] text-app-ink" strokeWidth={1.7} />
+              </span>
+              <span className="whitespace-nowrap text-[13px] font-semibold text-app-ink">{label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

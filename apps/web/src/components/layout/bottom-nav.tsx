@@ -16,9 +16,9 @@ export function BottomNavView({ pathname }: { pathname?: string }) {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-card/95 backdrop-blur-md pb-safe md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-app-line bg-app-card pb-safe md:hidden"
     >
-      <ul className="mx-auto grid h-16 max-w-md grid-cols-5">
+      <ul className="mx-auto grid h-[68px] max-w-md grid-cols-5 gap-1 px-2 py-1.5">
         {NAV_ITEMS.map((item) => {
           const active = pathname ? isActive(pathname, item) : false;
           const Icon = item.icon;
@@ -28,22 +28,11 @@ export function BottomNavView({ pathname }: { pathname?: string }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
-                  active ? "text-forest" : "text-muted-foreground",
+                  "flex h-full flex-col items-center justify-center gap-1 rounded-app-tile text-[11px] transition-colors",
+                  active ? "bg-app-tile font-bold text-app-deep" : "font-medium text-app-sub hover:text-app-ink",
                 )}
               >
-                {item.emphasis ? (
-                  <span
-                    className={cn(
-                      "flex size-8 items-center justify-center rounded-full transition-colors",
-                      active ? "bg-forest text-primary-foreground" : "bg-forest-soft text-forest",
-                    )}
-                  >
-                    <Icon className="size-[18px]" strokeWidth={2} />
-                  </span>
-                ) : (
-                  <Icon className="size-[22px]" strokeWidth={active ? 2.2 : 1.7} />
-                )}
+                <Icon className="size-[22px]" strokeWidth={active ? 2.1 : 1.7} />
                 <span>{item.label}</span>
               </Link>
             </li>
